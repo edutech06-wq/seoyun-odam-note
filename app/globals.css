@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #a8d8f0 0%, #ddf1fb 100%);
+  font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  color: #1a3a4a;
+  overflow-x: hidden;
+}
+
+/* 구름 */
+.clouds-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* 메인 카드 */
+.cloud-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(147, 210, 245, 0.5);
+  border-radius: 24px;
+  box-shadow:
+    0 4px 24px rgba(100, 180, 240, 0.15),
+    0 1px 6px rgba(100, 180, 240, 0.1),
+    0 0 0 1px rgba(255,255,255,0.8) inset;
+  position: relative;
+}
+
+/* 헤더 카드 */
+.cloud-header {
+  background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(224,244,255,0.95) 100%);
+  border: 1.5px solid rgba(147, 210, 245, 0.6);
+  border-radius: 28px;
+  box-shadow:
+    0 8px 32px rgba(100, 180, 240, 0.2),
+    0 2px 8px rgba(100, 180, 240, 0.1),
+    0 0 0 1px rgba(255,255,255,0.9) inset;
+}
+
+/* 과목 버튼 */
+.subject-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: #2a6f9e;
+  border: 1.5px solid rgba(147, 210, 245, 0.6);
+  border-radius: 50px;
+  transition: all 0.25s ease;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(100, 180, 240, 0.1);
+}
+
+.subject-btn:hover {
+  background: rgba(224, 244, 255, 0.9);
+  border-color: #5db8ea;
+  box-shadow: 0 4px 14px rgba(100, 180, 240, 0.25);
+  transform: translateY(-2px);
+}
+
+.subject-btn.selected {
+  background: linear-gradient(135deg, #5db8ea 0%, #3aa5dc 100%);
+  color: #ffffff;
+  border-color: #3aa5dc;
+  box-shadow: 0 4px 14px rgba(60, 165, 220, 0.35);
+}
+
+/* 생성 버튼 */
+.generate-btn {
+  background: linear-gradient(135deg, #5db8ea 0%, #3aa5dc 60%, #2590c8 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 20px rgba(60, 165, 220, 0.4);
+}
+
+.generate-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6ec4f0 0%, #4ab0e2 60%, #3097cc 100%);
+  box-shadow: 0 8px 28px rgba(60, 165, 220, 0.5);
+  transform: translateY(-3px);
+}
+
+.generate-btn:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.generate-btn:disabled {
+  background: linear-gradient(135deg, #b8ddf0 0%, #a0cfea 100%);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* 업로드 영역 */
+.upload-area {
+  border: 2.5px dashed rgba(147, 210, 245, 0.7);
+  background: rgba(240, 249, 255, 0.5);
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+  border-color: #5db8ea;
+  background: rgba(224, 244, 255, 0.7);
+  box-shadow: 0 0 20px rgba(100, 180, 240, 0.15);
+}
+
+/* 개수 선택 버튼 */
+.count-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: #2a6f9e;
+  border: 1.5px solid rgba(147, 210, 245, 0.6);
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(100, 180, 240, 0.1);
+}
+
+.count-btn:hover {
+  background: rgba(224, 244, 255, 0.9);
+  border-color: #5db8ea;
+}
+
+.count-btn.selected {
+  background: linear-gradient(135deg, #5db8ea 0%, #3aa5dc 100%);
+  color: #ffffff;
+  border-color: #3aa5dc;
+  box-shadow: 0 3px 10px rgba(60, 165, 220, 0.35);
+}
+
+/* 문제 카드 */
+.problem-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(147, 210, 245, 0.4);
+  border-left: 4px solid #5db8ea;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(100, 180, 240, 0.1);
+  animation: slide-up 0.35s ease both;
+}
+
+/* 개념 카드 */
+.concept-card {
+  background: linear-gradient(135deg, rgba(224, 244, 255, 0.8) 0%, rgba(240, 249, 255, 0.8) 100%);
+  border: 1.5px solid rgba(147, 210, 245, 0.5);
+  border-left: 4px solid #3aa5dc;
+  border-radius: 16px;
+}
+
+/* 빈칸 카드 */
+.fill-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(147, 210, 245, 0.4);
+  border-left: 4px solid #3aa5dc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(100, 180, 240, 0.08);
+}
+
+/* 정답 박스 */
+.answer-box {
+  background: rgba(224, 244, 255, 0.6);
+  border: 1.5px solid rgba(147, 210, 245, 0.5);
+  border-radius: 12px;
+}
+
+/* 정답 확인 버튼 */
+.reveal-btn {
+  background: rgba(255, 255, 255, 0.8);
+  color: #2a6f9e;
+  border: 1.5px solid rgba(147, 210, 245, 0.6);
+  border-radius: 50px;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.reveal-btn:hover {
+  background: rgba(224, 244, 255, 0.9);
+  border-color: #5db8ea;
+  box-shadow: 0 2px 8px rgba(100, 180, 240, 0.2);
+}
+
+/* 스피너 */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* 별 난이도 */
+.star-filled { color: #5db8ea; }
+.star-empty { color: #c8e8f8; }
+
+/* 구분선 */
+.cloud-divider {
+  border: none;
+  border-top: 1.5px dashed rgba(147, 210, 245, 0.6);
+  margin: 0;
+}
+
+/* 번호 뱃지 */
+.num-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5db8ea 0%, #3aa5dc 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(60, 165, 220, 0.3);
+}
+
+/* 섹션 번호 */
+.section-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5db8ea 0%, #3aa5dc 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(60, 165, 220, 0.3);
+}
